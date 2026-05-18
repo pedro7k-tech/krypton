@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRYPTON - Solicite sua Blindagem</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="form-wrapper">
+        <div class="form-container">
+            <div class="form-header">
+                <h1 class="logo">KRYPTON</h1>
+                <p>Preencha os dados abaixo para solicitar a blindagem com nanopartículas de titânio.</p>
+            </div>
+            
+            <form id="krypton-form">
+                <div class="input-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" name="name" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">WhatsApp</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="device">Modelo do Dispositivo</label>
+                    <input type="text" id="device" name="device" placeholder="Ex: iPhone 14 Pro, Galaxy S23" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Opção de Serviço</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="service_type" value="local" required>
+                            <span>No meu local</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="service_type" value="retirada" required>
+                            <span>Retirada do aparelho</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">SOLICITAR AGORA</button>
+            </form>
+        </div>
+
+        <div class="map-section" id="map-section">
+            <p class="map-title">Atendimento disponível para blindagem de smartphones e relógios nas cidades abaixo:</p>
+            <div class="map-shape-wrapper">
+                <div class="map-shape-container">
+                    <div class="map-overlay"></div>
+                    <div id="map"></div>
+                </div>
+            </div>
+            <p class="cities-list">Cruz • Bela Cruz • Marco</p>
+        </div>
+
+        <div class="success-container" id="success-section" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Obrigado por escolher nossos serviços, <span id="user-name-display"></span>!</h2>
+            <p class="success-text">Aguarde que um responsável da KRYPTON entrará em contato com você o mais rápido possível.</p>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
